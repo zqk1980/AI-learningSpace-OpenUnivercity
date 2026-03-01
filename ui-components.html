@@ -1,0 +1,104 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UI 组件库片段</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Newsreader:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f5f5f7; --surface:#ffffff; --text:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea; --accent:#0071e3; --shadow:0 18px 40px rgba(0,0,0,0.08); --radius:18px; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Manrope", sans-serif; }
+    .wrap { max-width:1100px; margin:0 auto; padding:32px 24px 72px; display:grid; gap:18px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); }
+    .card h2 { font-family:"Newsreader", serif; font-size:20px; margin:0 0 12px; }
+    .btn { border:1px solid var(--line); background:#fff; padding:8px 14px; border-radius:999px; font-size:12px; font-weight:600; color:var(--text); text-decoration:none; display:inline-flex; align-items:center; justify-content:center; text-align:center; line-height:1; }
+    .btn.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .badge { display:inline-block; padding:4px 10px; border-radius:999px; font-size:11px; margin-right:6px; background:#f1f2f6; color:var(--muted); }
+    .badge.high { background: rgba(255,69,58,0.12); color:#c53030; }
+    .badge.mid { background: rgba(0,113,227,0.12); color:#0057b8; }
+    .badge.done { background: rgba(52,199,89,0.12); color:#1f7a3f; }
+    .icon-pill { width:28px; height:28px; border-radius:12px; background:#eef1ff; border:1px solid #e1e6ff; display:grid; place-items:center; flex:none; }
+    .icon-pill svg { width:16px; height:16px; stroke:#3b5bfd; }
+    .section-head { display:flex; align-items:center; justify-content:space-between; }
+    .section-title { display:flex; align-items:center; gap:10px; }
+    .section-head span { color:var(--muted); font-size:13px; }
+    .filters { display:flex; gap:8px; flex-wrap:wrap; }
+    .filter { padding:6px 12px; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:12px; color:var(--muted); }
+    .task { background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:16px; display:grid; grid-template-columns:1fr auto; gap:16px; align-items:center; }
+    .task-title { font-weight:600; margin-bottom:6px; }
+    .task-meta { color:var(--muted); font-size:12px; }
+    .task-actions { display:flex; flex-direction:column; gap:8px; }
+    .avatar-stack { display:flex; align-items:center; }
+    .avatar-stack span { width:22px; height:22px; border-radius:50%; border:2px solid #fff; margin-left:-6px; background: linear-gradient(140deg,#e9eefc,#d4e3ff); }
+    .avatar-stack span:nth-child(2){ background: linear-gradient(140deg,#ffe7d6,#ffd1b0); }
+    .avatar-stack span:nth-child(3){ background: linear-gradient(140deg,#e1f6ef,#c6efdf); }
+    @media (max-width: 980px){ .task{grid-template-columns:1fr;} .task-actions{flex-direction:row;} }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="card">
+      <h2>按钮 Buttons</h2>
+      <a class="btn" href="action-secondary.html">次要按钮</a>
+      <a class="btn primary" href="action-primary.html">主要按钮</a>
+    </section>
+
+    <section class="card">
+      <h2>徽标 Badges</h2>
+      <span class="badge">待完成</span>
+      <span class="badge mid">进行中</span>
+      <span class="badge high">临期</span>
+      <span class="badge done">已完成</span>
+    </section>
+
+    <section class="card">
+      <h2>Section Head</h2>
+      <div class="section-head">
+        <div class="section-title">
+          <span class="icon-pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+              <path d="M4 7h16M4 12h10M4 17h14" stroke="currentColor" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <div>智能学伴清单</div>
+        </div>
+        <span>自动触发</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>筛选 Chips</h2>
+      <div class="filters">
+        <span class="filter">全部</span>
+        <span class="filter">今日</span>
+        <span class="filter">临期</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>任务卡片 Task Item</h2>
+      <div class="task">
+        <div>
+          <div class="task-title">《成人教育学》课程学习时长达标</div>
+          <div class="task-meta"><span class="badge high">临期</span>需完成 120/300 分钟 · 截止 6/30</div>
+        </div>
+        <div class="task-actions">
+          <a class="btn primary" href="course-edu-001.html?task_id=TASK-LMS-001">进入学习</a>
+          <a class="btn" href="task-detail-student.html?task_id=TASK-LMS-001">查看详情</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>头像栈 Avatar Stack</h2>
+      <div class="avatar-stack">
+        <span></span><span></span><span></span>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
+
+
+

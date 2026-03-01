@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>学籍异动审核</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Newsreader:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f5f5f7; --surface:#fff; --text:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea; --accent:#0071e3; --radius:18px; --shadow:0 18px 40px rgba(0,0,0,0.08); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Manrope", sans-serif; }
+    header { border-bottom:1px solid var(--line); background:rgba(245,245,247,0.92); backdrop-filter:blur(12px); }
+    .topbar { max-width:1000px; margin:0 auto; padding:18px 24px; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-family:"Newsreader", serif; font-size:20px; font-weight:700; }
+    .btn { border:1px solid var(--line); background:#fff; padding:8px 14px; border-radius:999px; font-size:12px; font-weight:600; color:var(--text); text-decoration:none; display:inline-flex; align-items:center; justify-content:center; text-align:center; line-height:1; }
+    .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .wrap { max-width:1000px; margin:0 auto; padding:30px 24px 72px; display:grid; gap:16px; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); }
+    h1,h2 { font-family:"Newsreader", serif; margin:0 0 10px; }
+    h1 { font-size:28px; }
+    h2 { font-size:22px; }
+    .meta { color:var(--muted); font-size:13px; line-height:1.7; }
+    .task { border:1px solid var(--line); border-radius:14px; padding:14px; margin-top:10px; display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; }
+    .tag { display:inline-block; border-radius:999px; padding:4px 10px; font-size:11px; margin-right:6px; background:#fee2e2; color:#b91c1c; }
+    .tag.mid { background:#dbeafe; color:#1d4ed8; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">未来学习空间</div>
+      <a class="btn" href="teacher.html#school">返回校务工作台</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="card">
+      <h1>学籍异动审核</h1>
+      <div class="meta">审核结果将同步回写学生任务中心，并自动调整学习计划和任务权限。</div>
+      <div class="task">
+        <div>
+          <strong>李同学复学申请</strong>
+          <div class="meta"><span class="tag">高优先级</span>申请类型：复学 · 需在 24 小时内处理</div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="action-primary.html?task_id=TASK-SCHOOL-001&action=approve">通过</a>
+          <a class="btn" href="action-secondary.html?task_id=TASK-SCHOOL-001&action=reject">驳回</a>
+        </div>
+      </div>
+      <div class="task">
+        <div>
+          <strong>王同学转专业申请</strong>
+          <div class="meta"><span class="tag mid">中优先级</span>申请类型：转专业 · 影响 8 项学习任务映射</div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="action-primary.html?task_id=TASK-SCHOOL-004&action=approve">进入审核</a>
+          <a class="btn" href="task-detail-teacher.html?task_id=TASK-SCHOOL-004">查看影响</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>行为复核入口</h2>
+      <div class="meta">可对学习时长异常、签到异常进行复核，结果联动风险干预与 AI 学伴提醒策略。</div>
+      <div class="actions">
+        <a class="btn" href="teacher-intervention.html?task_id=TASK-SCHOOL-002">转风险干预</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

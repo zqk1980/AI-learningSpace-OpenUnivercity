@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>缴费中心</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Newsreader:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#f5f5f7; --surface:#fff; --text:#1d1d1f; --muted:#6e6e73; --line:#e5e5ea; --accent:#8b5cf6; --radius:18px; --shadow:0 18px 40px rgba(0,0,0,0.08); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:"Manrope", sans-serif; }
+    header { border-bottom:1px solid var(--line); background:rgba(245,245,247,0.92); backdrop-filter:blur(12px); }
+    .topbar { max-width:1100px; margin:0 auto; padding:18px 24px; display:flex; justify-content:space-between; align-items:center; }
+    .brand { font-family:"Newsreader", serif; font-size:20px; font-weight:700; }
+    .btn { border:1px solid var(--line); background:#fff; padding:8px 14px; border-radius:999px; font-size:12px; font-weight:600; color:var(--text); text-decoration:none; display:inline-flex; align-items:center; justify-content:center; text-align:center; line-height:1; }
+    .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    .wrap { max-width:1100px; margin:0 auto; padding:30px 24px 72px; display:grid; gap:16px; }
+    .card { background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px; box-shadow:var(--shadow); }
+    h1,h2 { font-family:"Newsreader", serif; margin:0 0 10px; }
+    h1 { font-size:28px; }
+    h2 { font-size:22px; }
+    .meta { color:var(--muted); font-size:13px; line-height:1.7; }
+    .tag { display:inline-block; border-radius:999px; padding:4px 10px; font-size:11px; margin-right:6px; background:#fee2e2; color:#b91c1c; }
+    .tag.done { background:#dcfce7; color:#166534; }
+    .bill { display:grid; grid-template-columns:1fr auto; gap:12px; align-items:center; border:1px solid var(--line); border-radius:14px; padding:14px; margin-top:10px; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">未来学习空间</div>
+      <a class="btn" href="student.html#school">返回校务中心</a>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="card">
+      <h1>缴费中心</h1>
+      <div class="meta"><span class="tag">待缴费</span>未缴费账单将直接影响学习任务执行权限，缴费成功后自动解锁对应任务。</div>
+      <div class="bill">
+        <div>
+          <strong>2026 春季学费账单</strong>
+          <div class="meta">金额：3200 元 · 截止：6/25 · 关联任务：课程学习/考试任务</div>
+        </div>
+        <div class="actions">
+          <a class="btn primary" href="action-primary.html?task_id=TASK-SCH-002">立即支付</a>
+          <a class="btn" href="action-note.html?task_id=TASK-SCH-002">申请分期</a>
+        </div>
+      </div>
+      <div class="bill">
+        <div>
+          <strong>2026 实训平台服务费</strong>
+          <div class="meta">金额：300 元 · 支付时间：2026/02/20</div>
+        </div>
+        <div class="actions">
+          <span class="tag done">已支付</span>
+          <a class="btn" href="action-view.html?task_id=TASK-SCH-004">查看发票</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>联动说明</h2>
+      <div class="meta">
+        1) 缴费状态回写后，学习任务状态自动从“待缴费受限”切换为“可执行”。<br />
+        2) AI 学伴会在截止前 72/24 小时推送提醒，并给出优先处理建议。
+      </div>
+      <div class="actions">
+        <a class="btn" href="ai-companion-list.html?scene=payment">查看 AI 缴费提醒</a>
+        <a class="btn" href="task-detail-student.html?task_id=TASK-SCH-002">查看回写记录</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

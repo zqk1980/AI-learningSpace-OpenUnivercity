@@ -1,0 +1,446 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>未来学习空间 - 管理端</title>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Newsreader:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --surface: #ffffff;
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --line: #e5e5ea;
+      --accent: #0071e3;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: "Manrope", sans-serif; }
+    header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(12px);
+      background: rgba(245, 245, 247, 0.9); border-bottom: 1px solid var(--line);
+    }
+    .topbar {
+      max-width: 1200px; margin: 0 auto; padding: 16px 24px; display: flex;
+      align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .brand { font-family: "Newsreader", serif; font-size: 20px; font-weight: 700; }
+    .nav { display: flex; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+    .nav a { color: inherit; text-decoration: none; padding: 6px 10px; border-radius: 999px; }
+    .nav a:hover { background: #ececf2; color: var(--text); }
+    .cta-group { display: flex; gap: 10px; }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1;
+    }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 8px 18px rgba(0, 113, 227, 0.25); }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 32px 24px 72px; }
+    .section { margin-top: 24px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .section-title { display: flex; align-items: center; gap: 10px; }
+    .section-head h2 { font-family: "Newsreader", serif; font-size: 22px; margin: 0; }
+    .section-tag {
+      position: relative;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.6));
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      color: var(--accent);
+      letter-spacing: 0.4px;
+    }
+    .section-tag::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      bottom: -6px;
+      width: 36px;
+      height: 4px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), rgba(255, 255, 255, 0));
+      opacity: 0.7;
+    }
+    .section-head span { color: var(--muted); font-size: 13px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .stat .label { color: var(--muted); font-size: 12px; }
+    .stat .value { font-size: 22px; font-weight: 700; margin-top: 8px; }
+    .task-list { display: grid; gap: 12px; }
+    .task { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; }
+    .task-title { font-weight: 600; margin-bottom: 6px; }
+    .task-meta { color: var(--muted); font-size: 12px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; margin-right: 6px; background: #f1f2f6; color: var(--muted); }
+    .badge.mid { background: rgba(0, 113, 227, 0.12); color: #0057b8; }
+    .task-actions { display: flex; flex-direction: column; gap: 8px; }
+    .more-row { display: flex; justify-content: flex-end; margin-top: 8px; }
+    .sla-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .sla { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+    .sla .name { font-weight: 600; }
+    .sla .meta { color: var(--muted); font-size: 12px; margin-top: 6px; }
+    .icon-pill {
+      width: 28px;
+      height: 28px;
+      border-radius: 12px;
+      background: linear-gradient(140deg, #ffffff, #eef1ff);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      display: grid;
+      place-items: center;
+      flex: none;
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.08);
+    }
+    .icon-pill svg { width: 16px; height: 16px; stroke: var(--accent); }
+    @media (max-width: 980px) {
+      .topbar { flex-direction: column; align-items: flex-start; }
+      .stats { grid-template-columns: 1fr; }
+      .task { grid-template-columns: 1fr; }
+      .task-actions { flex-direction: row; }
+      .sla-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">未来学习空间</div>
+      <div class="nav">
+        <a href="#overview">总览</a>
+        <a href="#sla">SLA</a>
+        <a href="#resource">资源治理</a>
+        <a href="#report">报表与汇报</a>
+        <a href="#companion">学伴治理</a>
+        <a href="#school">校务治理</a>
+        <a href="#org">组织权限</a>
+        <a href="#policy">规则合规</a>
+      </div>
+      <div class="cta-group">
+        <a class="btn" href="student.html">学生端</a>
+        <a class="btn" href="teacher.html">教师端</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <section class="section" id="overview">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="icon-pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+              <path d="M4 6h16v12H4z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 10h8M8 14h5" stroke="currentColor" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <h2 class="section-tag">治理任务总览</h2>
+        </div>
+        <span>关键指标</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="label">待配置资源</div><div class="value">14</div></div>
+        <div class="stat"><div class="label">待导出报表</div><div class="value">6</div></div>
+        <div class="stat"><div class="label">校务治理待办</div><div class="value">8</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="sla">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="icon-pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+              <path d="M6 12h12M12 6v12" stroke="currentColor" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="9" stroke="currentColor"/>
+            </svg>
+          </span>
+          <h2 class="section-tag">任务 SLA / 优先级</h2>
+        </div>
+        <span>治理时效</span>
+      </div>
+      <div class="sla-row">
+        <div class="sla"><div class="name">高优先级</div><div class="meta">规则更新/合规任务 · 24 小时内处理</div></div>
+        <div class="sla"><div class="name">中优先级</div><div class="meta">报表导出 · 48 小时内处理</div></div>
+        <div class="sla"><div class="name">低优先级</div><div class="meta">资源权限配置 · 72 小时内处理</div></div>
+      </div>
+    </section>
+
+    <section class="section" id="resource">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="icon-pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+              <path d="M4 5h16v14H4z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 9h8M8 13h6" stroke="currentColor" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <h2 class="section-tag">资源治理任务</h2>
+        </div>
+        <span>三条示例</span>
+      </div>
+      <div class="task-list">
+        <div class="task">
+          <div>
+            <div class="task-title">配置新课程资源权限</div>
+            <div class="task-meta"><span class="badge">待处理</span>涉及 2 个学院</div>
+          </div>
+          <div class="task-actions">
+            <a class="btn primary" href="admin-resource-config.html?task_id=TASK-RES-001">进入配置</a>
+            <a class="btn" href="task-detail-admin.html?task_id=TASK-RES-001">查看资源</a>
+          </div>
+        </div>
+        <div class="task">
+          <div>
+            <div class="task-title">同步外部资源库权限</div>
+            <div class="task-meta"><span class="badge mid">进行中</span>涉及 3 个课程</div>
+          </div>
+          <div class="task-actions">
+            <a class="btn primary" href="admin-resource-config.html?task_id=TASK-RES-002">进入配置</a>
+            <a class="btn" href="task-detail-admin.html?task_id=TASK-RES-002">查看资源</a>
+          </div>
+        </div>
+        <div class="task">
+          <div>
+            <div class="task-title">清理过期课程资源</div>
+            <div class="task-meta"><span class="badge">待处理</span>需处理 28 条资源</div>
+          </div>
+          <div class="task-actions">
+            <a class="btn primary" href="admin-resource-config.html?task_id=TASK-RES-003&action=cleanup">进入清理</a>
+            <a class="btn" href="task-detail-admin.html?task_id=TASK-RES-003">查看清单</a>
+          </div>
+        </div>
+      </div>
+      <div class="more-row"><a class="btn" href="resource-list.html">更多</a></div>
+    </section>
+
+    <section class="section" id="report">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="icon-pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+              <path d="M5 19V5h14v14H5z" stroke="currentColor" stroke-linecap="round"/>
+              <path d="M8 15l2-3 3 2 3-5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <h2 class="section-tag">报表与汇报任务</h2>
+        </div>
+        <span>三条示例</span>
+      </div>
+      <div class="task-list">
+        <div class="task">
+          <div>
+            <div class="task-title">生成学期学习成效报表</div>
+            <div class="task-meta"><span class="badge mid">进行中</span>需导出领导汇报版</div>
+          </div>
+          <div class="task-actions">
+            <a class="btn primary" href="admin-report-generate.html?task_id=TASK-REP-001">生成报表</a>
+            <a class="btn" href="task-detail-admin.html?task_id=TASK-REP-001&view=history">历史记录</a>
+          </div>
+        </div>
+        <div class="task">
+          <div>
+            <div class="task-title">导出教师工作量统计</div>
+            <div class="task-meta"><span class="badge">待处理</span>需分学院导出</div>
+          </div>
+          <div class="task-actions">
+            <a class="btn primary" href="admin-report-generate.html?task_id=TASK-REP-002">生成报表</a>
+            <a class="btn" href="task-detail-admin.html?task_id=TASK-REP-002&view=template">查看模板</a>
+          </div>
+        </div>
+        <div class="task">
+          <div>
+            <div class="task-title">生成低绩点挽救率报告</div>
+            <div class="task-meta"><span class="badge mid">进行中</span>需季度汇总</div>
+          </div>
+          <div class="task-actions">
+            <a class="btn primary" href="admin-report-generate.html?task_id=TASK-REP-003">生成报表</a>
+            <a class="btn" href="task-detail-admin.html?task_id=TASK-REP-003&view=history">查看历史</a>
+          </div>
+        </div>
+      </div>
+      <div class="more-row"><a class="btn" href="report-list.html">更多</a></div>
+    </section>
+
+    <section class="section" id="companion">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="icon-pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+              <path d="M5 7h14M5 12h10M5 17h6" stroke="currentColor" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <h2 class="section-tag">智能学伴规则与资源治理</h2>
+        </div>
+        <span>模板与触发策略</span>
+      </div>
+      <div class="task-list">
+        <div class="task">
+          <div>
+            <div class="task-title">配置学伴触发规则</div>
+            <div class="task-meta"><span class="badge">待处理</span>低于及格线触发</div>
+          </div>
+          <div class="task-actions">
+            <a class="btn primary" href="admin-companion-manage.html?task_id=TASK-COMP-ADM-001">进入配置</a>
+            <a class="btn" href="task-detail-admin.html?task_id=TASK-COMP-ADM-001&view=policy">查看规则</a>
+          </div>
+        </div>
+        <div class="task">
+          <div>
+            <div class="task-title">更新学伴资源库范围</div>
+            <div class="task-meta"><span class="badge mid">进行中</span>新增馆藏 120 本</div>
+          </div>
+          <div class="task-actions">
+            <a class="btn primary" href="admin-companion-manage.html?task_id=TASK-COMP-ADM-002">进入维护</a>
+            <a class="btn" href="task-detail-admin.html?task_id=TASK-COMP-ADM-002&view=list">查看清单</a>
+          </div>
+        </div>
+        <div class="task">
+          <div>
+            <div class="task-title">发布学伴清单模板</div>
+            <div class="task-meta"><span class="badge">待处理</span>适用于 8 门课程</div>
+          </div>
+          <div class="task-actions">
+            <a class="btn primary" href="admin-companion-manage.html?task_id=TASK-COMP-ADM-003&action=publish">发布模板</a>
+            <a class="btn" href="task-detail-admin.html?task_id=TASK-COMP-ADM-003&view=template">预览模板</a>
+          </div>
+        </div>
+      </div>
+      <div class="more-row"><a class="btn" href="companion-policy-list.html">更多</a></div>
+    </section>
+
+    <section class="section" id="school">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="icon-pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+              <path d="M4 6h16v12H4z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 10h8M8 14h6" stroke="currentColor" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <h2 class="section-tag">校务治理任务</h2>
+        </div>
+        <span>学籍、费用、证书规则与 AI 联动</span>
+      </div>
+      <div class="task-list">
+        <div class="task">
+          <div>
+            <div class="task-title">学籍规则配置更新</div>
+            <div class="task-meta"><span class="badge mid">进行中</span>调整学籍有效期、异动审批链路，联动学习路径有效性</div>
+          </div>
+          <div class="task-actions">
+            <a class="btn primary" href="admin-school-config.html?task_id=TASK-SCH-ADM-001">进入配置</a>
+            <a class="btn" href="task-detail-admin.html?task_id=TASK-SCH-ADM-001">查看影响</a>
+          </div>
+        </div>
+        <div class="task">
+          <div>
+            <div class="task-title">费用规则配置发布</div>
+            <div class="task-meta"><span class="badge">待处理</span>学费标准/减免规则/缴费截止时效，影响任务解锁策略</div>
+          </div>
+          <div class="task-actions">
+            <a class="btn primary" href="admin-payment-config.html?task_id=TASK-SCH-ADM-002">进入配置</a>
+            <a class="btn" href="admin-report-generate.html?task_id=TASK-SCH-ADM-002&view=fee">查看费用报表</a>
+          </div>
+        </div>
+        <div class="task">
+          <div>
+            <div class="task-title">证书模板与发放流程管理</div>
+            <div class="task-meta"><span class="badge">待处理</span>证书达标规则同步至 AI 学伴推荐策略与证书进度中心</div>
+          </div>
+          <div class="task-actions">
+            <a class="btn primary" href="admin-cert-config.html?task_id=TASK-SCH-ADM-003">进入配置</a>
+            <a class="btn" href="task-detail-admin.html?task_id=TASK-SCH-ADM-003&view=template">模板预览</a>
+          </div>
+        </div>
+      </div>
+      <div class="more-row"><a class="btn" href="admin-school-config.html">更多</a></div>
+    </section>
+
+    <section class="section" id="org">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="icon-pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+              <path d="M6 18v-4h4v4M14 18v-4h4v4M10 10h4v8h-4z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M4 20h16M12 4v4M8 8h8" stroke="currentColor" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <h2 class="section-tag">组织权限管理</h2>
+        </div>
+        <span>多院系与校务角色权限</span>
+      </div>
+      <div class="task-list">
+        <div class="task">
+          <div>
+            <div class="task-title">院系/角色权限调整</div>
+            <div class="task-meta"><span class="badge mid">进行中</span>新增“学籍管理员、财务管理员”角色并绑定校务治理模块权限</div>
+          </div>
+          <div class="task-actions">
+            <a class="btn primary" href="admin-permission.html?task_id=TASK-ORG-001">进入配置</a>
+            <a class="btn" href="task-detail-admin.html?task_id=TASK-ORG-001&view=scope">查看范围</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="policy">
+      <div class="section-head">
+        <div class="section-title">
+          <span class="icon-pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5">
+              <path d="M4 6h16v12H4z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M8 10h8M8 14h4" stroke="currentColor" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <h2 class="section-tag">规则与合规任务</h2>
+        </div>
+        <span>三条示例</span>
+      </div>
+      <div class="task-list">
+        <div class="task">
+          <div>
+            <div class="task-title">更新学习时长达标规则</div>
+            <div class="task-meta"><span class="badge">待处理</span>影响 4 门课程</div>
+          </div>
+          <div class="task-actions">
+            <a class="btn primary" href="admin-policy-config.html?task_id=TASK-POL-001">规则配置</a>
+            <a class="btn" href="task-detail-admin.html?task_id=TASK-POL-001&view=impact">查看影响</a>
+          </div>
+        </div>
+        <div class="task">
+          <div>
+            <div class="task-title">更新考试合格线规则</div>
+            <div class="task-meta"><span class="badge">待处理</span>影响 6 门课程</div>
+          </div>
+          <div class="task-actions">
+            <a class="btn primary" href="admin-policy-config.html?task_id=TASK-POL-002">规则配置</a>
+            <a class="btn" href="task-detail-admin.html?task_id=TASK-POL-002&view=impact">查看影响</a>
+          </div>
+        </div>
+        <div class="task">
+          <div>
+            <div class="task-title">更新评价指标权重</div>
+            <div class="task-meta"><span class="badge mid">进行中</span>需发布通知</div>
+          </div>
+          <div class="task-actions">
+            <a class="btn primary" href="admin-policy-config.html?task_id=TASK-POL-003">规则配置</a>
+            <a class="btn" href="task-detail-admin.html?task_id=TASK-POL-003&view=impact">查看影响</a>
+          </div>
+        </div>
+      </div>
+      <div class="more-row"><a class="btn" href="policy-list.html">更多</a></div>
+    </section>
+  </div>
+</body>
+</html>
+
+
+
